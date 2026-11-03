@@ -50,6 +50,15 @@ Combinando uma aplicação desktop de alta performance em **Electron + React** c
 
 ## 📸 Telas do Sistema
 
+### 📍 Varredura e Busca de Leads por CEP & Localização
+> Resolução automática de CEP (ex: `01310-100` -> Bela Vista, São Paulo - SP), busca radial configurável, cálculo de score de conversão e enriquecimento de contatos com badge WhatsApp.
+
+<div align="center">
+  <img src="./busca-leads-cep.png" alt="Busca de Leads por CEP no Olympus Painel" width="95%" style="border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);" />
+</div>
+
+<br/>
+
 ### 🖥️ Painel Principal de Operações (Desktop)
 > Visão centralizada com métricas, funil de prospecção, mapa interativo de clientes e gestão operacional.
 
