@@ -20,9 +20,9 @@ O Google Cloud possui a política **Always Free Tier** (gratuito para sempre, me
 ## 2. Arquitetura da Solução Contêinerizada
 
 Com a nova estrutura criada:
-* Criamos um **`Dockerfile` multi-stage**:
-  * Compila o frontend do **Olympus Painel** (`/dist`).
-  * Compila o frontend do **Olympus Admin** (`/olympus-admin/dist`).
+* Criamos um **`infra/docker/Dockerfile` multi-stage**:
+  * Compila o frontend do **Olympus Painel** (`apps/desktop/dist`).
+  * Compila o frontend do **Olympus Admin** (`apps/admin/dist`).
   * Constrói o container Python com Flask, Waitress e Playwright.
 * O backend Flask responde:
   * `https://seu-app.a.run.app/` ➔ **Painel Olympus Web (CRM & Prospecção)**
@@ -90,7 +90,7 @@ Antes de enviar para a nuvem, você pode rodar e testar o container na sua máqu
 
 ```powershell
 # Subir o container localmente na porta 8080
-docker compose up -d --build
+docker compose -f infra/docker/docker-compose.yml up -d --build
 
 # Acessar no navegador:
 # Painel Web:  http://localhost:8080/

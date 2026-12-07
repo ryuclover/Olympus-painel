@@ -1,103 +1,38 @@
 {
-  "name": "olympus-painel",
-  "productName": "Olympus Painel",
+  "name": "olympus-painel-monorepo",
   "private": true,
   "version": "1.8.0",
-  "description": "Painel de prospecção e gestão de leads",
+  "description": "Plataforma Desktop & Web de prospecção geográfica e gestão inteligente de leads B2B",
   "author": {
     "name": "Olympus",
     "email": "contato@olympus.app"
   },
-  "type": "module",
-  "main": "electron/main.cjs",
+  "license": "MIT",
+  "workspaces": [
+    "apps/desktop",
+    "apps/admin"
+  ],
   "scripts": {
-    "dev": "vite --port 9000",
-    "dev:backend": "cd backend && python app.py",
-    "dev:web": "concurrently --kill-others \"npm run dev\" \"npm run dev:backend\"",
-    "dev:electron": "cross-env NODE_ENV=development electron electron/main.cjs",
+    "dev": "npm run dev -w apps/desktop",
+    "dev:admin": "npm run dev -w apps/admin",
+    "dev:api": "cd apps/api && python app.py",
+    "dev:web": "concurrently --kill-others \"npm run dev\" \"npm run dev:api\"",
+    "dev:electron": "npm run dev:electron -w apps/desktop",
     "predev:full": "node scripts/cleanup.js",
     "dev:full": "concurrently --kill-others \"npm run dev:web\" \"wait-on http://localhost:9000 && npm run dev:electron\"",
-    "build": "tsc -b && vite build",
-    "build:backend": "cd backend && py -m PyInstaller build_backend.spec --distpath ../resources/backend --workpath ../build/pyinstaller --noconfirm",
-    "build:desktop": "npm run build && electron-builder build --win --publish never",
-    "build:all": "npm run build:backend && npm run build:desktop",
-    "lint": "oxlint",
-    "preview": "vite preview"
-  },
-  "build": {
-    "appId": "com.olympus.painel",
-    "productName": "Olympus Painel",
-    "directories": {
-      "output": "release/${version}"
-    },
-    "files": [
-      "dist/**",
-      "electron/main.cjs",
-      "electron/preload.cjs",
-      "electron/splash.html",
-      "!node_modules/**",
-      "!backend/**",
-      "!src/**"
-    ],
-    "extraResources": [
-      {
-        "from": "resources/backend",
-        "to": "backend",
-        "filter": [
-          "**/*"
-        ]
-      }
-    ],
-    "win": {
-      "target": [
-        {
-          "target": "nsis",
-          "arch": [
-            "x64"
-          ]
-        }
-      ],
-      "icon": "electron/icon.ico",
-      "artifactName": "OlympusPainel-Setup-v${version}.exe"
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "installerIcon": "electron/icon.ico",
-      "uninstallerIcon": "electron/icon.ico",
-      "installerHeaderIcon": "electron/icon.ico",
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true,
-      "shortcutName": "Olympus Painel",
-      "warningsAsErrors": false
-    }
-  },
-  "dependencies": {
-    "@tailwindcss/vite": "^4.3.3",
-    "@types/leaflet": "^1.9.22",
-    "@types/pdfmake": "^0.3.3",
-    "leaflet": "^1.9.4",
-    "lucide-react": "^1.33.0",
-    "pdfmake": "^0.3.11",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "react-leaflet": "^5.0.0",
-    "react-router-dom": "^7.18.2",
-    "tailwindcss": "^4.3.3"
+    "build": "npm run build -w apps/desktop",
+    "build:admin": "npm run build -w apps/admin",
+    "build:api": "cd apps/api && python -m PyInstaller build_backend.spec --distpath ../../resources/backend --workpath ../../build/pyinstaller --noconfirm",
+    "build:desktop": "npm run build -w apps/desktop && npm run dist:win -w apps/desktop",
+    "build:all": "npm run build:api && npm run build:desktop",
+    "lint": "oxlint -c apps/desktop/.oxlintrc.json apps/desktop/src apps/admin/src scripts",
+    "test:api": "python -m pytest apps/api/tests -v",
+    "preview": "npm run preview -w apps/desktop"
   },
   "devDependencies": {
-    "@types/node": "^24.13.3",
-    "@types/react": "^19.2.17",
-    "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^6.0.4",
     "concurrently": "^10.0.5",
-    "cross-env": "^10.1.0",
-    "electron": "^43.4.1",
-    "electron-builder": "^26.15.3",
     "kill-port": "^2.0.1",
     "oxlint": "^1.75.0",
-    "typescript": "~6.0.2",
-    "vite": "^8.2.0",
     "wait-on": "^9.1.0"
   }
 }

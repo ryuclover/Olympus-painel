@@ -7,9 +7,12 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
+# Node / Frontends
+node_modules/
+dist/
+dist-ssr/
+apps/desktop/dist/
+apps/admin/dist/
 *.local
 
 # Editor directories and files
@@ -28,32 +31,31 @@ __pycache__/
 *.py[cod]
 *$py.class
 .pytest_cache/
+.ruff_cache/
 *.db
 *.sqlite
 *.sqlite3
-.venv/
-venv/
-.env
-backend/.env
-
-# Desktop build outputs
-release/
-build/
-resources/backend/
-electron/icon.ico
-
-# Private runtime data and deployment credentials
-.env.*
-!.env.example
-!.env.sample
 *.db-wal
 *.db-shm
 *.sqlite-wal
 *.sqlite-shm
 *.sqlite3-wal
 *.sqlite3-shm
-backend/uploads/
-backend/data/
-backend/_tmp_scraper/
-backend/*.csv
-backend/queries*.txt
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+!.env.sample
+apps/api/.env
+apps/api/uploads/
+apps/api/data/
+apps/api/_tmp_scraper/
+apps/api/*.csv
+apps/api/queries*.txt
+
+# Desktop build outputs
+release/
+build/
+resources/backend/
+apps/desktop/electron/icon.ico

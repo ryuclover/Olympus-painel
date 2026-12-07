@@ -1,4 +1,4 @@
-# ==============================================================================
+﻿# ==============================================================================
 # Script de Deploy Automatizado: Olympus Painel -> Google Cloud (Always Free Tier)
 # ==============================================================================
 
@@ -43,12 +43,19 @@ if (-not $currentProject) {
 Write-Host "`n[3/4] Habilitando APIs gratuitas do Google Cloud (Cloud Run & Cloud Build)..." -ForegroundColor Yellow
 gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com
 
-# 4. Deploy no Cloud Run
+# 4. Deploy no Cloud Run usando infra/docker/Dockerfile via Cloud Build
 Write-Host "`n[4/4] Iniciando build e deploy no Google Cloud Run (us-central1 - Região Gratuita)..." -ForegroundColor Yellow
 Write-Host "Isso compila a imagem Docker na nuvem do Google e publica a aplicação..." -ForegroundColor Gray
 
+$imageTag = "gcr.io/$currentProject/olympus-app:latest"
+gcloud builds submit --config infra/docker/cloudbuild.yaml --substitutions "_IMAGE=$imageTag" .
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "`n[ERRO] Falha ao compilar a imagem no Cloud Build." -ForegroundColor Red
+    exit 1
+}
+
 gcloud run deploy olympus-app `
-    --source . `
+    --image $imageTag `
     --region us-central1 `
     --platform managed `
     --allow-unauthenticated `

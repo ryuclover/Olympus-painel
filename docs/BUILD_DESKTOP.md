@@ -14,9 +14,12 @@ Este guia explica como qualquer desenvolvedor pode gerar um instalador profissio
 
 ## Gerando o instalador (a cada versao)
 
-Abra o **PowerShell** na pasta raiz do projeto e execute:
+A raiz `package.json` usa `npm workspaces` para gerenciar `apps/desktop` e `apps/admin`. Na raiz do projeto, execute:
 
+```powershell
+npm install
 .\scripts\build.ps1
+```
 
 O script vai:
 1. Instalar dependencias Python automaticamente
@@ -32,7 +35,7 @@ Resultado:
 
 ## Como atualizar a versao
 
-Antes de rodar .\scripts\build.ps1, atualize o campo "version" em package.json:
+Antes de rodar `.\scripts\build.ps1`, atualize o campo `"version"` em `package.json` e `apps/desktop/package.json`:
   "version": "1.1.0"
 
 ---

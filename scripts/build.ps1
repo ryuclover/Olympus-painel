@@ -1,4 +1,4 @@
-param(
+﻿param(
     [switch]$SkipBackend,     # Pula a compilação do backend Python
     [switch]$SkipFrontend,    # Pula a compilação do frontend React
     [switch]$Verbose,         # Mostra saída detalhada
@@ -88,7 +88,7 @@ try {
     # ── Passo 1: Instalar dependências Python ────────────────────────────────────
     if (-not $SkipBackend) {
         Write-Step "Instalando dependências Python"
-        $pipArgs = @("install", "-r", "backend\requirements.txt")
+        $pipArgs = @("install", "-r", "apps\api\requirements.txt")
         if (-not $Verbose) { $pipArgs += "--quiet" }
         
         & "$PythonExe" -m pip @pipArgs
@@ -109,9 +109,9 @@ try {
         }
         New-Item -ItemType Directory -Force -Path "resources\backend" | Out-Null
 
-        Push-Location backend
+        Push-Location apps\api
         try {
-            $pyArgs = @("build_backend.spec", "--distpath", "..\resources\backend", "--workpath", "..\build\pyinstaller", "--noconfirm")
+            $pyArgs = @("build_backend.spec", "--distpath", "..\..\resources\backend", "--workpath", "..\..\build\pyinstaller", "--noconfirm")
             if (-not $Verbose) { $pyArgs += "--log-level", "WARN" }
             
             & "$PythonExe" -m PyInstaller @pyArgs
@@ -149,7 +149,7 @@ try {
     # ── Passo 5: Gerar instalador Windows (electron-builder) ────────────────────
     Write-Step "Gerando instalador Windows"
 
-    npx electron-builder build --win --publish never
+    npm run dist:win -w apps/desktop
     if ($LASTEXITCODE -ne 0) { throw "electron-builder falhou" }
 
     # ── Resultado ────────────────────────────────────────────────────────────────
