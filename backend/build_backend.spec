@@ -7,7 +7,6 @@ from pathlib import Path
 
 block_cipher = None
 
-# Coleta todos os módulos hidden imports que o Flask e dependências precisam
 hidden_imports = [
     # Flask e extensões
     'flask',
@@ -27,7 +26,6 @@ hidden_imports = [
     # Utilitários
     'requests',
     'requests.adapters',
-    'fpdf',
     'dotenv',
     'sqlite3',
     'json',
@@ -41,21 +39,34 @@ hidden_imports = [
     'playwright._impl._driver',
     'playwright._impl._transport',
     'asyncio',
-    # Módulos internos (ajustar conforme necessário)
-    'rotas',
-    'rotas_analytics',
-    'rotas_config',
-    'rotas_conversa',
-    'rotas_instagram',
-    'rotas_leads',
-    'rotas_dashboard',
-    'rotas_templates',
-    'rotas_contratos',
-    'db',
-    'processar',
-    'telefone_util',
-    'buscar',
+    # Módulos internos
+    'core',
+    'core.constantes',
+    'core.db',
+    'core.log_store',
+    'core.paths',
+    'core.telefone',
+    'routes',
+    'routes.agente',
+    'routes.busca',
+    'routes.config',
+    'routes.contratos',
+    'routes.dashboard',
+    'routes.disparo_whatsapp',
+    'routes.leads',
+    'routes.templates',
+    'routes.whatsapp_bot',
+    'services',
+    'services.buscar',
+    'services.cep',
+    'services.ia',
+    'services.ia_hunter',
+    'services.processar',
+    'services.reunioes',
+    'services.whatsapp_bot',
+    'services.whatsapp_playwright',
     'scraper_google_maps',
+    'scraper_google_maps.cli',
     'scraper_google_maps.core',
     'scraper_google_maps.extractor',
 ]
@@ -67,7 +78,6 @@ a = Analysis(
     datas=[
         (str(Path(sys.prefix) / 'Lib' / 'site-packages' / 'playwright' / 'driver' / 'package' / '.local-browsers'), 'playwright-browsers'),
         ('scraper_google_maps', 'scraper_google_maps'),
-        # Inclui o arquivo .env se existir
         ('.env', '.') if Path('.env').exists() else ('', ''),
     ],
     hiddenimports=hidden_imports,
@@ -88,7 +98,6 @@ a = Analysis(
     noarchive=False,
 )
 
-# Filtra datas vazias geradas acima
 a.datas = [(dest, src, typ) for dest, src, typ in a.datas if src]
 
 pyz = PYZ(a.pure, a.zipped_data, cipher=block_cipher)
@@ -107,7 +116,7 @@ exe = EXE(
     upx=True,
     upx_exclude=[],
     runtime_tmpdir=None,
-    console=True,   # console=False para ocultar janela no produto final
+    console=True,
     disable_windowed_traceback=False,
     target_arch=None,
     codesign_identity=None,

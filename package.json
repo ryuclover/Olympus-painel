@@ -12,7 +12,7 @@
   "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite --port 9000",
-    "dev:backend": "cd backend && py -3.14 app.py",
+    "dev:backend": "cd backend && python app.py",
     "dev:web": "concurrently --kill-others \"npm run dev\" \"npm run dev:backend\"",
     "dev:electron": "cross-env NODE_ENV=development electron electron/main.cjs",
     "predev:full": "node scripts/cleanup.js",
@@ -22,11 +22,7 @@
     "build:desktop": "npm run build && electron-builder build --win --publish never",
     "build:all": "npm run build:backend && npm run build:desktop",
     "lint": "oxlint",
-    "preview": "vite preview",
-    "cloud:status": "powershell -ExecutionPolicy Bypass -File ./cloud.ps1 status",
-    "cloud:start": "powershell -ExecutionPolicy Bypass -File ./cloud.ps1 ligar",
-    "cloud:stop": "powershell -ExecutionPolicy Bypass -File ./cloud.ps1 desligar",
-    "cloud:ssh": "powershell -ExecutionPolicy Bypass -File ./cloud.ps1 ssh"
+    "preview": "vite preview"
   },
   "build": {
     "appId": "com.olympus.painel",
@@ -41,9 +37,7 @@
       "electron/splash.html",
       "!node_modules/**",
       "!backend/**",
-      "!src/**",
-      "!electron/main.ts",
-      "!electron/preload.ts"
+      "!src/**"
     ],
     "extraResources": [
       {
@@ -82,7 +76,6 @@
     "@tailwindcss/vite": "^4.3.3",
     "@types/leaflet": "^1.9.22",
     "@types/pdfmake": "^0.3.3",
-    "clsx": "^2.1.1",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.33.0",
     "pdfmake": "^0.3.11",
@@ -90,8 +83,6 @@
     "react-dom": "^19.2.8",
     "react-leaflet": "^5.0.0",
     "react-router-dom": "^7.18.2",
-    "recharts": "^3.10.1",
-    "tailwind-merge": "^3.6.0",
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {

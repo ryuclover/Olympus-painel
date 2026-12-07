@@ -4,7 +4,7 @@ import {
   Upload, Trash2, ExternalLink, Plus, CheckCircle, 
   ClipboardList, StickyNote
 } from "lucide-react";
-import type { Lead } from "../../data/leads.mock";
+import type { Lead } from "../../types/lead";
 import "./LeadFechadoModal.css";
 
 interface Arquivo {

@@ -1,4 +1,4 @@
-import type { Lead } from "../../data/leads.mock";
+import type { Lead } from "../../types/lead";
 import {
   X, MapPin, Phone, Mail, Globe, Star, MessageCircle,
   Map, Tag, Check, Camera, Clock, Edit3, CheckCircle2,

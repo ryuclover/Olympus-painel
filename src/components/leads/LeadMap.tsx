@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, Circle, useMap } from 'react-leaflet';
 import L from 'leaflet';
-import type { Lead } from '../../data/leads.mock';
+import type { Lead } from "../../types/lead";
 import 'leaflet/dist/leaflet.css';
 import './LeadMap.css';
 

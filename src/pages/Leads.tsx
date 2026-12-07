@@ -17,48 +17,12 @@ import {
   RotateCcw,
   Check
 } from "lucide-react";
-import type { Lead } from "../data/leads.mock";
+import type { Lead } from "../types/lead";
 import { ScoreBadge } from "../components/leads/ScoreBadge";
 import { LeadDetailPanel } from "../components/leads/LeadDetailPanel";
 import { fetchJson } from "../lib/api";
+import { apiLeadToLead, type ApiLead } from "../lib/leadMapper";
 import "./Leads.css";
-
-interface ApiLead {
-  [key: string]: unknown;
-}
-
-// Função para mapear o formato da API para o formato do Frontend
-function apiLeadToLead(a: any): Lead {
-  return {
-    id: a.place_id,
-    empresa: a.nome,
-    categoria: a.categoria,
-    avaliacao: a.avaliacao ?? 0,
-    totalAvaliacoes: a.total_avaliacoes ?? 0,
-    telefone: a.telefone ?? "",
-    score: a.score ?? 0,
-    status: a.status ?? "novo",
-    etapa: "novo",
-    endereco: a.endereco ?? "",
-    cidade: a.cidade ?? "",
-    estado: a.estado ?? "",
-    site: a.site || undefined,
-    valorFechado: a.valor_fechado ?? 0,
-    enriquecimento: {
-      instagram: !!a.instagram_url,
-      email: false,
-      site: !!a.site && a.site_status === "ok",
-      whatsappBusiness: false,
-    },
-    avaliacaoDistribuicao: [5, 4, 3, 2, 1].map(e => ({ estrelas: e, quantidade: 0 })),
-    tags: a.tags ? a.tags.split(",").filter(Boolean) : [],
-    lat: a.lat ?? 0,
-    lng: a.lng ?? 0,
-    observacao: a.observacoes || a.observacao,
-    tipoTelefone: a.tipo_telefone,
-    temWhatsapp: Boolean(a.tem_whatsapp)
-  };
-}
 
 // Cache global para manter os leads carregados ao trocar de aba
 let cacheLeads: Lead[] = [];

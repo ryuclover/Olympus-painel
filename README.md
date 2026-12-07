@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="./logo.png" alt="Olympus Painel Logo" width="160" />
+  <img src="./docs/assets/logo.png" alt="Olympus Painel Logo" width="160" />
 
   # ⚡ Olympus Painel
   **Plataforma Desktop & Web de Prospecção Geográfica e Gestão Inteligente de Leads B2B**
@@ -9,7 +9,7 @@
     <a href="#-visão-geral">Visão Geral</a> •
     <a href="#-principais-funcionalidades">Funcionalidades</a> •
     <a href="#-telas-do-sistema">Telas</a> •
-    <a href="#-arquitetura--tecnologias">Tecnologias</a> •
+    <a href="#-arquitetura--estrutura-de-pastas">Arquitetura</a> •
     <a href="#-instalação-e-execução">Instalação</a> •
     <a href="#-painel-administrativo">Admin Web</a>
   </p>
@@ -32,19 +32,20 @@
 
 O **Olympus Painel** é uma solução completa para equipes comerciais, agências e consultorias que precisam escalar a prospecção de clientes e gerenciar relacionamentos de forma centralizada.
 
-Combinando uma aplicação desktop de alta performance em **Electron + React** com um backend autônomo em **Python Flask**, o Olympus permite buscar empresas por nicho e raio geográfico (Google Maps / Places), gerenciar o pipeline de vendas em Kanban, agendar reuniões, emitir contratos em PDF e disparar contatos via WhatsApp e Instagram com auxílio de Inteligência Artificial.
+Combinando uma aplicação desktop em **Electron + React** com um backend autônomo em **Python Flask**, o Olympus permite buscar empresas por nicho e raio geográfico (Google Maps / Places + AI Web Hunter), gerenciar o pipeline de vendas em Kanban, agendar reuniões, emitir contratos em PDF e automatizar abordagens via WhatsApp com auxílio de Inteligência Artificial.
 
 ---
 
 ## ✨ Principais Funcionalidades
 
-- 🗺️ **Prospecção Geográfica Automatizada**: Busca de empresas locais por nicho, cidade e raio em km com extração de contatos, avaliações, telefones e websites.
-- 📊 **Dashboard Comercial**: Indicadores em tempo real de taxas de contato, reuniões agendadas, conversões e gráficos de desempenho alimentados por `Recharts`.
-- 📋 **Pipeline Visual & Kanban**: Gestão de leads com visualização em lista detalhada, visualização em mapa interativo (`Leaflet`) e quadro Kanban arrastável por estágios (Prospecção, Primeiro Contato, Reunião, Proposta, Fechamento).
-- 🤝 **Gerador de Contratos & Documentos**: Wizard completo para criação, customização de cláusulas e exportação instantânea de propostas e contratos profissionais em PDF (`pdfmake`).
-- 📅 **Agendador de Reuniões**: Centralização de reuniões comerciais com registro de ata, pauta, links e lembretes de follow-up.
-- 💬 **Outreach Multicanal & IA**: Assistente para abordagem de leads com templates dinâmicos, suporte a integração com WhatsApp e Instagram e scripts gerados com IA.
-- 🔐 **Painel Administrativo Web Dedicado**: Aplicação web em `olympus-admin` integrada ao **Supabase**, fornecendo controle de acessos, gestão de planos e monitoramento.
+- 🗺️ **Prospecção Geográfica Automatizada**: Busca de empresas locais por nicho, CEP/cidade e raio em km com extração de contatos, avaliações, telefones e websites.
+- 🤖 **Agente IA (SDR) & AI Web Hunter**: Atendimento comercial autônomo via WhatsApp Web (Playwright), guia de vendas configurável e busca inteligente de leads na web com fallback multi-provedor (Gemini, Groq, NVIDIA).
+- 📊 **Dashboard Comercial**: Indicadores em tempo real do funil, desempenho por nicho e acompanhamento de leads fechados/ignorados.
+- 📋 **Pipeline Visual & Kanban**: Gestão de leads com lista detalhada, mapa interativo (`Leaflet`) e quadro Kanban por estágios.
+- 🤝 **Gerador de Contratos & Documentos**: Wizard completo para criação, customização de cláusulas e exportação de propostas e contratos em PDF (`pdfmake`).
+- 📅 **Agendador de Reuniões**: Centralização de reuniões comerciais com registro de pauta, links e atualização automática de status no CRM.
+- 💬 **Fila WhatsApp Anti-Ban**: Templates dinâmicos com Spintax e fila controlada para abordagem segura. Veja [Guia WhatsApp Anti-Ban](./docs/GUIA_WHATSAPP_ANTI_BAN.md).
+- 🔐 **Painel Administrativo Web Dedicado**: Aplicação web em `olympus-admin` integrada ao **Supabase**, fornecendo controle de acessos e licenças.
 
 ---
 
@@ -54,7 +55,7 @@ Combinando uma aplicação desktop de alta performance em **Electron + React** c
 > Resolução automática de CEP (ex: `01310-100` -> Bela Vista, São Paulo - SP), busca radial configurável, cálculo de score de conversão e enriquecimento de contatos com badge WhatsApp.
 
 <div align="center">
-  <img src="./busca-leads-cep.png" alt="Busca de Leads por CEP no Olympus Painel" width="95%" style="border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);" />
+  <img src="./docs/screenshots/busca-leads-cep.png" alt="Busca de Leads por CEP no Olympus Painel" width="95%" style="border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);" />
 </div>
 
 <br/>
@@ -63,25 +64,25 @@ Combinando uma aplicação desktop de alta performance em **Electron + React** c
 > Visão centralizada com métricas, funil de prospecção, mapa interativo de clientes e gestão operacional.
 
 <div align="center">
-  <img src="./daytona_painel_logado.png" alt="Olympus Painel - Dashboard e Operações" width="95%" style="border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);" />
+  <img src="./docs/screenshots/painel-dashboard.png" alt="Olympus Painel - Dashboard e Operações" width="95%" style="border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);" />
 </div>
 
 <br/>
 
 ### 🛡️ Painel Administrativo Web & Autenticação
-> Controle central de usuários, planos e logs com Supabase Auth e interface moderna.
+> Controle central de usuários, planos e licenças com Supabase Auth.
 
 | Dashboard Web Admin | Tela de Autenticação do Painel |
 | :---: | :---: |
-| <img src="./daytona_admin_dashboard_logado.png" alt="Admin Dashboard" width="480" /> | <img src="./daytona_olympus_login.png" alt="Login Desktop" width="480" /> |
+| <img src="./docs/screenshots/admin-dashboard.png" alt="Admin Dashboard" width="480" /> | <img src="./docs/screenshots/login-desktop.png" alt="Login Desktop" width="480" /> |
 
 | Acesso Administrativo Web |
 | :---: |
-| <img src="./daytona_admin_login_tela.png" alt="Login Admin" width="600" /> |
+| <img src="./docs/screenshots/admin-login.png" alt="Login Admin" width="600" /> |
 
 ---
 
-## 🏗️ Arquitetura & Tecnologias
+## 🏗️ Arquitetura & Estrutura de Pastas
 
 ```mermaid
 flowchart LR
@@ -94,7 +95,7 @@ flowchart LR
         Flask["API Flask :9001"]
         DB[(SQLite Local)]
         Scraper["Google Maps Scraper\n/ Places API"]
-        AI["Módulo de IA & Mensagens"]
+        AI["Agente IA, Hunter\n& WhatsApp Bot"]
     end
 
     subgraph CloudAdmin["☁️ Admin Web (olympus-admin)"]
@@ -110,15 +111,39 @@ flowchart LR
     AdminReact --> Supa
 ```
 
+```text
+Olympus-painel/
+├── backend/                     # API REST Flask + Waitress (:9001)
+│   ├── app.py                   # Entrypoint do servidor e servir estáticos
+│   ├── build_backend.spec       # Spec PyInstaller para executável standalone
+│   ├── core/                    # Banco SQLite, constantes, paths, logs e telefone
+│   ├── routes/                  # Blueprints REST (/api/leads, /api/buscar, /api/agente...)
+│   ├── services/                # Regras de negócio (Maps, IA, Hunter, Reuniões, WhatsApp)
+│   ├── scraper_google_maps/     # Motor concorrente de scraping em Playwright
+│   └── tests/                   # Suíte de testes automatizados
+├── src/                         # Frontend Desktop & Web (React 19 + TypeScript)
+│   ├── components/              # Componentes de layout, leads e agente IA
+│   ├── contexts/                # AuthContext (Supabase + sessão local)
+│   ├── lib/                     # Helpers HTTP (api.ts) e mapeadores (leadMapper.ts)
+│   ├── pages/                   # Páginas principais e wizard de contratos
+│   └── types/                   # Tipagens TypeScript compartilhadas
+├── electron/                    # Camada Desktop Electron (main.cjs, preload.cjs, splash.html)
+├── olympus-admin/               # Painel web administrativo (React + Supabase)
+├── scripts/                     # Scripts de build, deploy GCP, ícone e limpeza dev
+├── docs/                        # Guias de build, deploy cloud, anti-ban e screenshots
+├── Dockerfile                   # Imagem multi-stage (Painel + Admin + Backend)
+└── docker-compose.yml           # Orquestração local em container
+```
+
 ### Tecnologias Utilizadas
 
 | Camada | Tecnologias |
 | :--- | :--- |
-| **Frontend Desktop** | React 19, TypeScript, Vite 8, Tailwind CSS v4, Lucide React, Leaflet, Recharts |
+| **Frontend Desktop** | React 19, TypeScript, Vite 8, Tailwind CSS v4, Lucide React, Leaflet |
 | **Camada Desktop** | Electron 43, Electron Builder, Cross-env, Concurrently |
-| **Backend & Automação** | Python, Flask, SQLite, Playwright, Scraper Google Maps |
+| **Backend & Automação** | Python, Flask, Waitress, SQLite, Playwright, Scraper Google Maps |
 | **Geração de Docs** | pdfmake para contratos e propostas estruturadas |
-| **Painel Web Admin** | React 19, Supabase JS, Bcryptjs, Vite |
+| **Painel Web Admin** | React 19, Supabase JS, Vite |
 
 ---
 
@@ -126,7 +151,7 @@ flowchart LR
 
 ### Pré-requisitos
 - **Node.js** (v20 ou superior)
-- **Python** (v3.11 ou v3.14)
+- **Python** (v3.11 ou superior)
 - **Git**
 
 ### 1. Clonar o repositório
@@ -142,26 +167,21 @@ npm install
 
 ### 3. Configurar o Backend Python
 ```bash
-# Criar e ativar ambiente virtual (opcional mas recomendado)
 python -m venv .venv
 # No Windows PowerShell:
 .venv\Scripts\Activate.ps1
 
-# Instalar dependências do backend
 pip install -r backend/requirements.txt
 ```
 
 ### 4. Configurar Variáveis de Ambiente
-Copie os exemplos de configuração:
 ```bash
 cp .env.example .env
 cp backend/.env.example backend/.env
 ```
-*(Preencha as chaves de API necessárias caso utilize provedores externos de IA ou Google Places).*
+*(Preencha as chaves de API necessárias caso utilize provedores externos de IA, Supabase ou Google Places).*
 
 ### 5. Iniciar em Modo de Desenvolvimento
-
-Para rodar todo o ecossistema (Frontend Web + Backend Python + Electron Desktop) de forma integrada:
 ```bash
 npm run dev:full
 ```
@@ -181,15 +201,10 @@ npm run dev:electron
 
 ---
 
-## 📦 Build e Empacotamento Desktop
+## 📦 Build, Empacotamento e Deploy
 
-Para gerar o instalador executável para Windows (`.exe` com instalador NSIS):
-
-```bash
-# Compilar backend e empacotar aplicação desktop completa
-npm run build:all
-```
-O executável final estará disponível no diretório `release/`.
+- **Instalador Windows (`.exe`)**: execute `.\scripts\build.ps1` (detalhes em [docs/BUILD_DESKTOP.md](./docs/BUILD_DESKTOP.md)).
+- **Deploy Cloud Run / Docker**: consulte [docs/DEPLOY_GOOGLE_CLOUD.md](./docs/DEPLOY_GOOGLE_CLOUD.md) ou execute `.\scripts\deploy_gcp.ps1`.
 
 ---
 

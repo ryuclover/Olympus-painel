@@ -9,7 +9,8 @@ import { LeadDetailPanel } from "../components/leads/LeadDetailPanel";
 import { LeadMap } from "../components/leads/LeadMap";
 import { KanbanBoard } from "../components/leads/KanbanBoard";
 import { ModalEnvioMassa } from "../components/leads/ModalEnvioMassa";
-import type { Lead } from "../data/leads.mock";
+import type { Lead } from "../types/lead";
+import { apiLeadToLead } from "../lib/leadMapper";
 
 const CATEGORIAS_SUGERIDAS = [
   "Todos os Comércios (Geral)",
@@ -27,65 +28,6 @@ interface BuscaStatus {
   total: number;
   mensagem: string;
   erro: string | null;
-}
-
-interface ApiLead {
-  place_id: string;
-  nome: string;
-  categoria: string;
-  avaliacao: number;
-  total_avaliacoes: number;
-  telefone: string;
-  endereco: string;
-  cidade: string;
-  estado: string;
-  site: string;
-  site_status: string;
-  lat: number;
-  lng: number;
-  score: number;
-  status: string;
-  tags: string;
-  foto_url?: string;
-  tipo_telefone?: string;
-  tem_whatsapp?: number;
-  observacoes?: string;
-  whatsapp_link?: string;
-  url_maps?: string;
-}
-
-function apiLeadToLead(a: ApiLead): Lead {
-  return {
-    id: a.place_id,
-    empresa: a.nome,
-    categoria: a.categoria,
-    avaliacao: a.avaliacao ?? 0,
-    totalAvaliacoes: a.total_avaliacoes ?? 0,
-    telefone: a.telefone ?? "",
-    score: a.score ?? 0,
-    status: (a.status as Lead["status"]) ?? "novo",
-    etapa: "novo",
-    endereco: a.endereco ?? "",
-    cidade: a.cidade ?? "",
-    estado: a.estado ?? "",
-    site: a.site || undefined,
-    enriquecimento: {
-      instagram: false,
-      email: false,
-      site: !!a.site && a.site_status === "ok",
-      whatsappBusiness: Boolean(a.tem_whatsapp),
-    },
-    avaliacaoDistribuicao: [5,4,3,2,1].map(e => ({ estrelas: e, quantidade: 0 })),
-    tags: a.tags ? a.tags.split(",").filter(Boolean) : [],
-    lat: a.lat ?? 0,
-    lng: a.lng ?? 0,
-    fotoUrl: a.foto_url,
-    tipoTelefone: a.tipo_telefone,
-    temWhatsapp: Boolean(a.tem_whatsapp),
-    whatsappLink: a.whatsapp_link || (a.tem_whatsapp && a.telefone ? `https://wa.me/55${a.telefone.replace(/\D/g, "")}` : undefined),
-    urlMaps: a.url_maps,
-    observacao: a.observacoes,
-  };
 }
 
 // Cache global para manter o estado da página BuscarLeads ao trocar de aba

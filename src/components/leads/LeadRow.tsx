@@ -1,4 +1,4 @@
-import type { Lead } from "../../data/leads.mock";
+import type { Lead } from "../../types/lead";
 import { ScoreBadge } from "./ScoreBadge";
 import { Star } from "lucide-react";
 

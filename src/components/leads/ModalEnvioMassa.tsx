@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { 
   X, ShieldCheck, Play, RefreshCw
 } from "lucide-react";
-import type { Lead } from "../../data/leads.mock";
+import type { Lead } from "../../types/lead";
 
 interface Props {
   leadsSelecionados: Lead[];

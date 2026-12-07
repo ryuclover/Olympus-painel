@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Lead } from "../../data/leads.mock";
+import type { Lead } from "../../types/lead";
 import { MessageCircle, MapPin } from "lucide-react";
 
 interface Props {
